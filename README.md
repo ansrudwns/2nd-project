@@ -9,6 +9,16 @@
 
 ---
 
+## Summary (My Role & Verification Scope)
+
+Microsoft AI School 8기 2차 프로젝트(2025.12.16–12.30, 2주, 4인 팀)에서 PM 및 FastAPI 백엔드 핵심 파이프라인을 담당했습니다.
+
+- **규칙·RAG 분리:** 임대차·근로계약서 2유형에서 주소·소유자 일치 등 명시 요건은 Python 규칙으로 확정 판정하고, 조항 해석에는 Azure AI Search 3종 인덱스(법령·판례/사례·표준서식, 인덱스별 `top=2`, 임베딩 시 하이브리드 검색) 근거를 연결했습니다.
+- **PDF 시각적 마스킹:** Azure Document Intelligence OCR 단어 좌표와 Azure AI Language 개인정보 탐지 오프셋을 매핑해 검토용 PDF 위에 시각적 가림 레이어를 병합했습니다. *(원문 텍스트 물리 삭제가 아닌 화면 검토용 오버레이 구현)*
+- **팀 배포 구성:** Azure Container Apps, Azure Static Web Apps, Blob Storage, PostgreSQL.
+
+---
+
 ## Key Features (주요 기능)
 
 ### 1. 부동산 임대차 계약 분석 (Lease Contract Analysis)
@@ -72,13 +82,13 @@
     - 프론트엔드에서 업로드된 파일은 즉시 **Azure Blob Storage**에 안전하게 암호화되어 저장됩니다.
 2.  **Preprocessing (전처리)**:
     - **Azure Document Intelligence (OCR)**가 문서의 텍스트와 좌표 정보를 추출합니다.
-    - **Azure Language Service**가 주민등록번호, 전화번호 등 민감 개인정보(PII)를 식별하고 마스킹(Masking) 처리합니다.
+    - **Azure Language Service**가 주민등록번호, 전화번호 등 민감 개인정보(PII)를 식별하고 OCR 단어 좌표에 매핑해 검토용 PDF 위에 시각적 가림 레이어를 표시합니다.
 3.  **Cross-Validation (교차 검증)** - _임대차 계약의 경우_:
     - 업로드된 '임대차 계약서'와 '등기부등본'의 소유자 정보, 주소지 정보를 자동 비교하여 일치 여부를 판별합니다.
 4.  **AI & Rule-Based Analysis (복합 분석)**:
     - **Rule Engine**: 법적으로 명확한 위반 사항(최저임금 미달, 근로시간 초과 등)을 Python 알고리즘으로 1차 필터링합니다.
     - **Azure OpenAI (GPT-4)**: 모호한 특약사항이나 복잡한 법률 조항을 해석하고, "독소 조항"이나 "불공정 계약" 위험을 탐지합니다.
-    - **RAG (검색 증강)**: 분석 근거가 필요한 경우 **Azure AI Search**에 구축된 법률/판례 DB를 참조하여 정확도를 높입니다.
+    - **RAG (검색 증강)**: 분석 근거가 필요한 경우 **Azure AI Search**에 구축된 법령·판례/사례·표준서식 3종 인덱스에서 근거 문서를 검색해 조항 설명에 연결합니다.
 5.  **Result Generation (결과 도출)**:
     - 발견된 모든 위험 요소(Risk)를 종합하여 안전도 점수를 계산합니다.
     - 사용자가 이해하기 쉬운 요약 리포트를 생성하고 **PostgreSQL**에 최종 저장합니다.
