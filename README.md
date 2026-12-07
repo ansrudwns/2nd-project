@@ -7,6 +7,10 @@
 ![React](https://img.shields.io/badge/Frontend-Next.js-black)
 ![Platform](https://img.shields.io/badge/Cloud-Azure-0078D4)
 
+> [!TIP]
+> **CheckMate v2 (Standalone Engineering Overhaul)**: 이 저장소는 Microsoft AI School 8기(2주 팀 MVP) 당시 구현 스냅샷으로 보존되어 있습니다.
+> 이후 로컬 오픈소스 기반 **법령 조항 단위 청킹 + Kiwi BM25/E5/RRF + ONNX Graph-Fused INT8 리랭커(8-way 정량 벤치마크)**, **선순위 채권 반영 룰 엔진**, **PyMuPDF 물리 Redaction**, **SLM 수치·조문 Grounding 검증기**로 재구축한 버전은 👉 **[ansrudwns/checkmate-v2](https://github.com/ansrudwns/checkmate-v2)** 에서 확인하실 수 있습니다.
+
 ---
 
 ## Summary (My Role & Verification Scope)
